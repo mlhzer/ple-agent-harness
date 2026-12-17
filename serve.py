@@ -511,6 +511,9 @@ async def solve(session: taskbridge.Session) -> str:
             "task-agent",
             "--model",
             model_slug(),
+            # a custom model has no effort in its slug; without --effort agy
+            # sends a thinking budget, which models like gemini-4-neon reject
+            *(["--effort", EFFORT] if custom_model() else []),
             "--output-format",
             "stream-json",
             "--dangerously-skip-permissions",
